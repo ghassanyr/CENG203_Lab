@@ -1,5 +1,6 @@
 #include "Stack.h"
 #include <iostream>
+
 using namespace std;
 
 Stack::Stack()
@@ -15,7 +16,7 @@ Stack::~Stack()
 
 void Stack::push(int value)
 {
-    Node* newNode = new Node;       // same four steps as insertAtFront
+    Node* newNode = new Node;
     newNode->data = value;
     newNode->next = top;
     top = newNode;
@@ -24,20 +25,19 @@ void Stack::push(int value)
 
 bool Stack::pop(int& value)
 {
-    if (top == nullptr)             // underflow: nothing to pop
-        return false;
+    if (isEmpty()) return false;
+
+    value = top->data;
     Node* temp = top;
-    value = top->data;              // give the value back to the caller
     top = top->next;
-    delete temp;                    // free the node's memory
+    delete temp;
     count--;
     return true;
 }
 
 bool Stack::peek(int& value) const
 {
-    if (top == nullptr)
-        return false;
+    if (isEmpty()) return false;
     value = top->data;
     return true;
 }
@@ -55,16 +55,18 @@ int Stack::size() const
 void Stack::clear()
 {
     int dummy;
-    while (pop(dummy))              // pop until underflow
-        ;
+    while (pop(dummy));
 }
 
 void Stack::display() const
 {
     cout << "top ->";
-    for (Node* cur = top; cur != nullptr; cur = cur->next)
-        cout << " " << cur->data;
-    if (top == nullptr)
+    Node* current = top;
+    while (current != nullptr) {
+        cout << " " << current->data;
+        current = current->next;
+    }
+    if (isEmpty())
         cout << " (empty)";
     cout << endl;
 }

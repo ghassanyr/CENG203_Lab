@@ -1,20 +1,19 @@
 #include "CircularQueue.h"
 #include <iostream>
+
 using namespace std;
 
 CircularQueue::CircularQueue()
 {
     front = 0;
     count = 0;
-    for (int i = 0; i < CAPACITY; i++)
-        items[i] = 0;               // so display() shows 0 in free slots
 }
 
 bool CircularQueue::enqueue(int value)
 {
-    if (isFull())
-        return false;
-    int rear = (front + count) % CAPACITY;  // first free slot, wraps to 0
+    if (isFull()) return false;
+
+    int rear = (front + count) % CAPACITY; 
     items[rear] = value;
     count++;
     return true;
@@ -22,18 +21,17 @@ bool CircularQueue::enqueue(int value)
 
 bool CircularQueue::dequeue(int& value)
 {
-    if (isEmpty())
-        return false;
+    if (isEmpty()) return false;
+
     value = items[front];
-    front = (front + 1) % CAPACITY;         // move front, wrap to 0
+    front = (front + 1) % CAPACITY; 
     count--;
     return true;
 }
 
 bool CircularQueue::peek(int& value) const
 {
-    if (isEmpty())
-        return false;
+    if (isEmpty()) return false;
     value = items[front];
     return true;
 }
@@ -63,5 +61,5 @@ void CircularQueue::display() const
     cout << " <- rear   | array:";
     for (int i = 0; i < CAPACITY; i++)
         cout << " " << items[i];
-    cout << "  front=" << front << " count=" << count << endl;
+    cout << "   front=" << front << " count=" << count << endl;
 }

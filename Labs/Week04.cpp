@@ -11,12 +11,19 @@ using namespace std;
 string reverseWithStack(const string& s)
 {
     Stack st;
-    for (char c : s)                // 1) push every character (char -> int)
-        st.push(c);
     string result;
     int v;
-    while (st.pop(v))               // 2) pop them: last pushed comes first
+    
+    // push every character
+    for (char c : s) {
+        st.push(c);
+    }
+    
+    // pop them into result
+    while (st.pop(v)) {
         result += (char)v;
+    }
+    
     return result;
 }
 
@@ -25,21 +32,24 @@ bool isBalanced(const string& s)
 {
     Stack st;
     int v;
+    
     for (char c : s) {
+        // opening bracket -> push
         if (c == '(' || c == '[' || c == '{') {
-            st.push(c);                         // opening: remember it
+            st.push(c);
         }
+        // closing bracket -> pop and compare
         else if (c == ')' || c == ']' || c == '}') {
-            if (!st.pop(v))                     // closing with nothing open
-                return false;
+            if (!st.pop(v)) return false; // stack is empty, mismatch
             char open = (char)v;
-            if ((c == ')' && open != '(') ||    // wrong kind of bracket
+            if ((c == ')' && open != '(') ||
                 (c == ']' && open != '[') ||
-                (c == '}' && open != '{'))
+                (c == '}' && open != '{')) {
                 return false;
+            }
         }
     }
-    return st.isEmpty();                        // something left open?
+    return st.size() == 0; // balanced if nothing is left
 }
 
 // ---------- Q8: a queue made of two stacks ----------
@@ -57,17 +67,19 @@ public:
 
     bool dequeue(int& value)
     {
-        if (outbox.isEmpty()) {     // refill: reverses the order once
-            int v;
-            while (inbox.pop(v))
-                outbox.push(v);
+        // if outbox is empty, move everything from inbox to outbox
+        if (outbox.size() == 0) {
+            int temp;
+            while (inbox.pop(temp)) {
+                outbox.push(temp);
+            }
         }
-        return outbox.pop(value);   // false when both stacks are empty
+        return outbox.pop(value);
     }
 
     bool isEmpty() const
     {
-        return inbox.isEmpty() && outbox.isEmpty();
+        return inbox.size() == 0 && outbox.size() == 0;
     }
 };
 
@@ -83,28 +95,35 @@ public:
     void type(char c)
     {
         text += c;
+        // remember the character for undo
         undoStack.push(c);
-        redoStack.clear();          // a new action kills the redo history
+        
+        // forget the redo history
+        int temp;
+        while (redoStack.pop(temp)); 
     }
 
     bool undo()
     {
         int v;
-        if (!undoStack.pop(v))
-            return false;
-        text.pop_back();            // remove the last character
-        redoStack.push(v);
-        return true;
+        if (undoStack.pop(v)) {
+            redoStack.push(v);
+            text.pop_back(); // removes a char
+            return true;
+        }
+        return false;
     }
 
     bool redo()
     {
         int v;
-        if (!redoStack.pop(v))
-            return false;
-        text += (char)v;
-        undoStack.push(v);
-        return true;
+        if (redoStack.pop(v)) {
+            undoStack.push(v);
+            text += (char)v;
+            return true;
+        }
+        return false;
+
     }
 
     string getText() const

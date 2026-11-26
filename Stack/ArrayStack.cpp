@@ -1,16 +1,17 @@
 #include "ArrayStack.h"
 #include <iostream>
+
 using namespace std;
 
 ArrayStack::ArrayStack()
 {
-    topIndex = -1;                  // empty
+    topIndex = -1; 
 }
 
 bool ArrayStack::push(int value)
 {
-    if (isFull())                   // overflow: no room
-        return false;
+    if (isFull()) return false; 
+
     topIndex++;
     items[topIndex] = value;
     return true;
@@ -18,17 +19,16 @@ bool ArrayStack::push(int value)
 
 bool ArrayStack::pop(int& value)
 {
-    if (isEmpty())                  // underflow
-        return false;
+    if (isEmpty()) return false; 
+
     value = items[topIndex];
-    topIndex--;                     // the slot is simply reused later
+    topIndex--;
     return true;
 }
 
 bool ArrayStack::peek(int& value) const
 {
-    if (isEmpty())
-        return false;
+    if (isEmpty()) return false;
     value = items[topIndex];
     return true;
 }
@@ -51,8 +51,9 @@ int ArrayStack::size() const
 void ArrayStack::display() const
 {
     cout << "top ->";
-    for (int i = topIndex; i >= 0; i--)
+    for (int i = topIndex; i >= 0; i--) {
         cout << " " << items[i];
+    }
     if (isEmpty())
         cout << " (empty)";
     cout << endl;

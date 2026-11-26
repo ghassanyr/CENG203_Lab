@@ -1,5 +1,6 @@
 #include "Queue.h"
 #include <iostream>
+
 using namespace std;
 
 Queue::Queue()
@@ -7,47 +8,50 @@ Queue::Queue()
     front = nullptr;
     rear = nullptr;
     count = 0;
+
 }
 
 Queue::~Queue()
 {
     int dummy;
-    while (dequeue(dummy))
-        ;
+    while (dequeue(dummy));
 }
 
 void Queue::enqueue(int value)
 {
     Node* newNode = new Node;
     newNode->data = value;
-    newNode->next = nullptr;        // it will be the last node
+    newNode->next = nullptr;
 
-    if (rear == nullptr)            // empty queue: also the first node
-        front = newNode;
-    else
-        rear->next = newNode;       // old last node points to the new one
+    if (isEmpty()) {
+        front = newNode; 
+    }
+    else {
+        rear->next = newNode; 
+    }
     rear = newNode;
     count++;
 }
 
 bool Queue::dequeue(int& value)
 {
-    if (front == nullptr)           // underflow
-        return false;
-    Node* temp = front;
+    if (isEmpty()) return false;
+
     value = front->data;
+    Node* temp = front;
     front = front->next;
-    if (front == nullptr)           // the queue became empty ...
-        rear = nullptr;             // ... rear must not dangle
     delete temp;
     count--;
+
+    if (isEmpty()) {
+        rear = nullptr; 
+    }
     return true;
 }
 
 bool Queue::peek(int& value) const
 {
-    if (front == nullptr)
-        return false;
+    if (isEmpty()) return false;
     value = front->data;
     return true;
 }
@@ -65,9 +69,16 @@ int Queue::size() const
 void Queue::display() const
 {
     cout << "front ->";
-    for (Node* cur = front; cur != nullptr; cur = cur->next)
-        cout << " " << cur->data;
-    if (front == nullptr)
+    Node* current = front;
+    while (current != nullptr) {
+        cout << " " << current->data;
+        current = current->next;
+    }
+    if (isEmpty()) {
         cout << " (empty)";
-    cout << " <- rear" << endl;
+    }
+    else {
+        cout << " <- rear";
+    }
+    cout << endl;
 }
