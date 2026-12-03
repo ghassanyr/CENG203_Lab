@@ -28,6 +28,9 @@
     <Filter Include="Recursion">
       <UniqueIdentifier>{7E2142B7-4616-4983-B55E-3EBD5CF29835}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Hash">
+      <UniqueIdentifier>{8E0C00E2-38DF-4A51-AC6D-F3292FF17457}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -90,6 +93,18 @@
     <ClCompile Include="Labs\Week07.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Labs\Week08.cpp">
+      <Filter>Labs</Filter>
+    </ClCompile>
+    <ClCompile Include="Hash\HashFunctions.cpp">
+      <Filter>Hash</Filter>
+    </ClCompile>
+    <ClCompile Include="Hash\HashTableChaining.cpp">
+      <Filter>Hash</Filter>
+    </ClCompile>
+    <ClCompile Include="Hash\HashTableOpen.cpp">
+      <Filter>Hash</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Labs\Labs.h">
@@ -142,6 +157,15 @@
     </ClInclude>
     <ClInclude Include="Heap\PriorityQueue.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Hash\HashFunctions.h">
+      <Filter>Hash</Filter>
+    </ClInclude>
+    <ClInclude Include="Hash\HashTableChaining.h">
+      <Filter>Hash</Filter>
+    </ClInclude>
+    <ClInclude Include="Hash\HashTableOpen.h">
+      <Filter>Hash</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
