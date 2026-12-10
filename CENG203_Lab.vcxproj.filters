@@ -31,6 +31,9 @@
     <Filter Include="Hash">
       <UniqueIdentifier>{8E0C00E2-38DF-4A51-AC6D-F3292FF17457}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Graph">
+      <UniqueIdentifier>{5F5E0F7A-6414-4285-A0DD-9E7F5E386E2A}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -96,6 +99,9 @@
     <ClCompile Include="Labs\Week08.cpp">
       <Filter>Labs</Filter>
     </ClCompile>
+    <ClCompile Include="Labs\Week09.cpp">
+      <Filter>Labs</Filter>
+    </ClCompile>
     <ClCompile Include="Hash\HashFunctions.cpp">
       <Filter>Hash</Filter>
     </ClCompile>
@@ -104,6 +110,9 @@
     </ClCompile>
     <ClCompile Include="Hash\HashTableOpen.cpp">
       <Filter>Hash</Filter>
+    </ClCompile>
+    <ClCompile Include="Graph\Graph.cpp">
+      <Filter>Graph</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -166,6 +175,9 @@
     </ClInclude>
     <ClInclude Include="Hash\HashTableOpen.h">
       <Filter>Hash</Filter>
+    </ClInclude>
+    <ClInclude Include="Graph\Graph.h">
+      <Filter>Graph</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
