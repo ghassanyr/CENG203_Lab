@@ -34,6 +34,9 @@
     <Filter Include="Graph">
       <UniqueIdentifier>{5F5E0F7A-6414-4285-A0DD-9E7F5E386E2A}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Strings">
+      <UniqueIdentifier>{C04A6F4C-54B7-408C-BC2A-FB73BBEA042E}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -105,6 +108,9 @@
     <ClCompile Include="Labs\Week10.cpp">
       <Filter>Labs</Filter>
     </ClCompile>
+    <ClCompile Include="Labs\Week11.cpp">
+      <Filter>Labs</Filter>
+    </ClCompile>
     <ClCompile Include="Hash\HashFunctions.cpp">
       <Filter>Hash</Filter>
     </ClCompile>
@@ -119,6 +125,9 @@
     </ClCompile>
     <ClCompile Include="Graph\WeightedGraph.cpp">
       <Filter>Graph</Filter>
+    </ClCompile>
+    <ClCompile Include="Strings\StringOps.cpp">
+      <Filter>Strings</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -187,6 +196,9 @@
     </ClInclude>
     <ClInclude Include="Graph\WeightedGraph.h">
       <Filter>Graph</Filter>
+    </ClInclude>
+    <ClInclude Include="Strings\StringOps.h">
+      <Filter>Strings</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

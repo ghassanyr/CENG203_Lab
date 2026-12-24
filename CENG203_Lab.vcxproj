@@ -151,6 +151,7 @@
     <ClCompile Include="Labs\Week08.cpp" />
     <ClCompile Include="Labs\Week09.cpp" />
     <ClCompile Include="Labs\Week10.cpp" />
+    <ClCompile Include="Labs\Week11.cpp" />
     <ClCompile Include="LinkedList\DoublyLinkedList.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Labs\Week02.cpp" />
@@ -162,6 +163,7 @@
     <ClCompile Include="Recursion\Recursion.cpp" />
     <ClCompile Include="Stack\Stack.cpp" />
     <ClCompile Include="Stack\ArrayStack.cpp" />
+    <ClCompile Include="Strings\StringOps.cpp" />
     <ClCompile Include="Queue\Queue.cpp" />
     <ClCompile Include="Queue\CircularQueue.cpp" />
     <ClCompile Include="Tree\BST.cpp" />
@@ -185,6 +187,7 @@
     <ClInclude Include="Recursion\Recursion.h" />
     <ClInclude Include="Stack\Stack.h" />
     <ClInclude Include="Stack\ArrayStack.h" />
+    <ClInclude Include="Strings\StringOps.h" />
     <ClInclude Include="Queue\Queue.h" />
     <ClInclude Include="Queue\CircularQueue.h" />
     <ClInclude Include="Tree\BST.h" />
